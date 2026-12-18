@@ -928,7 +928,7 @@ html.high-contrast .img-lightbox-trigger {
 
 /* Highlights Subsections */
 .highlight-subsection {
-  max-width: 960px;
+  max-width: 1120px;
   margin: 0 auto 2.75rem;
 }
 
@@ -956,102 +956,31 @@ html.high-contrast .subsection-title {
   align-items: stretch;
 }
 
-/* Featured Achievement Video Card */
-.video-feature-card {
-  margin-top: 1.75rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-  box-shadow: 0 6px 20px rgba(27, 67, 50, 0.06);
+.achievements-grid {
   display: grid;
-  grid-template-columns: 225px 1fr;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
   align-items: stretch;
-  max-width: 820px;
-  margin-left: auto;
-  margin-right: auto;
 }
 
-.video-stage {
-  background: #000000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
+.video-card-frame {
+  background: #122E22;
+  border-bottom: 1px solid var(--border);
   overflow: hidden;
 }
 
-.video-stage video {
-  display: block;
+.video-card-frame video {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
-  aspect-ratio: 9 / 16;
+  height: 100%;
   object-fit: contain;
-  border-radius: 0;
+  background: #122E22;
+}
+
+html.high-contrast .video-card-frame,
+html.high-contrast .video-card-frame video {
   background: #000000;
-}
-
-.video-content {
-  padding: 1.5rem 1.75rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.55rem;
-}
-
-.video-content h4 {
-  font-size: 1.32rem;
-  color: var(--primary-dark);
-}
-
-html.high-contrast .video-content h4 {
-  color: #FFEB3B;
-}
-
-.video-lead {
-  font-weight: 700;
-  color: var(--primary);
-  font-size: 1rem;
-}
-
-html.high-contrast .video-lead {
-  color: #FFFFFF;
-}
-
-.video-content p {
-  font-size: 0.94rem;
-  color: var(--muted);
-  line-height: 1.6;
-}
-
-.video-tagline {
-  font-style: italic;
-  font-weight: 600;
-  color: var(--accent-text);
-  margin-top: 0.25rem;
-}
-
-.video-transcript {
-  margin-top: 0.5rem;
-  border-top: 1px solid var(--border);
-  padding-top: 0.65rem;
-  font-size: 0.85rem;
-  color: var(--muted);
-}
-
-.video-transcript summary {
-  cursor: pointer;
-  font-weight: 700;
-  color: var(--primary-dark);
-}
-
-html.high-contrast .video-transcript summary {
-  color: #FFEB3B;
-}
-
-.video-transcript p {
-  margin-top: 0.45rem;
-  font-size: 0.84rem;
 }
 
 .card-kicker {
@@ -2078,7 +2007,6 @@ html.high-contrast .footer-address h2 {
 
   .hero-grid,
   .about-grid,
-  .video-feature-card,
   .donate-layout,
   .contact-grid,
   .footer-grid {
@@ -2089,17 +2017,7 @@ html.high-contrast .footer-address h2 {
     justify-self: center;
   }
 
-  .video-stage {
-    padding: 0.75rem;
-    background: #0F172A;
-  }
-
-  .video-stage video {
-    max-width: 300px;
-    height: auto;
-    border-radius: 10px;
-  }
-
+  .achievements-grid,
   .gallery-grid.cols-3,
   .gallery-grid.cols-2,
   .press-grid,
@@ -2123,6 +2041,7 @@ html.high-contrast .footer-address h2 {
   .impact-strip,
   .pillars-grid,
   .dignitary-grid,
+  .achievements-grid,
   .gallery-grid.cols-3,
   .gallery-grid.cols-2,
   .press-grid,
