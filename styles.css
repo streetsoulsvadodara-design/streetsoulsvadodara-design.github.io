@@ -77,6 +77,8 @@ body {
   color: var(--text);
   line-height: 1.65;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 h1,
@@ -109,7 +111,10 @@ address {
   font-style: normal;
 }
 
-button {
+button,
+input,
+select,
+textarea {
   font-family: inherit;
 }
 
@@ -1902,7 +1907,9 @@ html.high-contrast .footer-address h2 {
 .lightbox-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.9);
+  background: rgba(3, 7, 18, 0.94);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1942,13 +1949,14 @@ html.high-contrast .footer-address h2 {
 }
 
 .lightbox-close {
+  display: grid;
+  place-items: center;
   background: transparent;
   border: 1.5px solid rgba(255, 255, 255, 0.45);
   color: #FFFFFF;
-  font-size: 1.6rem;
-  line-height: 1;
   width: 40px;
   height: 40px;
+  padding: 0;
   border-radius: 8px;
   cursor: pointer;
 }
@@ -1957,6 +1965,13 @@ html.high-contrast .footer-address h2 {
   background: #FFEB3B;
   color: #000000;
   border-color: #FFEB3B;
+}
+
+.lightbox-close:focus-visible,
+.lightbox-nav:focus-visible {
+  border-color: #FCD34D;
+  outline: 2px solid #FCD34D;
+  outline-offset: 2px;
 }
 
 .lightbox-stage {
@@ -2014,14 +2029,18 @@ html.high-contrast .footer-address h2 {
 }
 
 .lightbox-info h2 {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-weight: 700;
   color: #FCD34D;
   font-size: 1.15rem;
-  margin-bottom: 0.25rem;
+  letter-spacing: 0.01em;
+  margin-bottom: 0.3rem;
 }
 
 .lightbox-info p {
-  color: #E5E7EB;
-  font-size: 0.92rem;
+  color: #F3F4F6;
+  font-size: 0.94rem;
+  line-height: 1.55;
 }
 
 /* Reduced Motion (WCAG 2.3.3) */
